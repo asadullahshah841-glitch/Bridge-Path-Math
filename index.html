@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Path Math Tutoring — 1-on-1 tutoring that makes math click</title>
+<meta name="description" content="Personalized K–12 and AP math tutoring. Diagnostic-driven plans, weekly sessions, and progress reports parents can actually read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EC;
+    --paper-line:#E4DCC6;
+    --ink:#1F2C34;
+    --ink-soft:#4B5A63;
+    --evergreen:#2F6F5E;
+    --evergreen-dark:#204F42;
+    --brass:#C99A3D;
+    --coral:#D9694F;
+    --white:#FFFDF8;
+    --radius:14px;
+    --shadow: 0 1px 0 rgba(31,44,52,0.06), 0 8px 24px rgba(31,44,52,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.08;
+    margin:0;
+    color:var(--ink);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--evergreen-dark);
+    font-weight:600;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  .grid-paper{
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    padding:13px 22px;
+    border-radius:999px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{background:var(--evergreen); color:var(--white);}
+  .btn-primary:hover{background:var(--evergreen-dark); transform:translateY(-1px); box-shadow:0 6px 16px rgba(47,111,94,0.28);}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--white);}
+  .btn:focus-visible{outline:3px solid var(--brass); outline-offset:2px;}
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,236,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem;
+    text-decoration:none; color:var(--ink);
+  }
+  .navlinks{display:flex; align-items:center; gap:28px; list-style:none; margin:0; padding:0;}
+  .navlinks a{font-size:0.92rem; font-weight:500; text-decoration:none; color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--evergreen-dark);}
+  .navlinks li.cta{display:none;}
+  .navtoggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  @media (max-width:800px){
+    .navlinks{display:none;}
+    .navtoggle{display:block;}
+  }
+
+  /* Hero */
+  .hero{padding:64px 0 40px; position:relative; overflow:hidden;}
+  .hero-inner{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-inner{grid-template-columns:1fr;} }
+  .hero h1{font-size:clamp(2.1rem, 4.2vw, 3.35rem); letter-spacing:-0.01em;}
+  .hero h1 em{font-style:italic; color:var(--evergreen);}
+  .hero p.lead{font-size:1.1rem; color:var(--ink-soft); max-width:46ch; margin:20px 0 30px;}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-note{margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ink-soft);}
+
+  .graph-card{
+    background:var(--white);
+    border:1px solid var(--paper-line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px;
+  }
+  .graph-caption{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-soft);
+    margin-top:10px; padding-top:10px; border-top:1px dashed var(--paper-line);
+  }
+  #curve{
+    stroke-dasharray:520;
+    stroke-dashoffset:520;
+    animation: draw 2.2s cubic-bezier(.65,0,.35,1) forwards 0.3s;
+  }
+  #dot{
+    offset-path:path('M20,180 C90,20 210,20 280,180');
+    animation: travel 2.2s cubic-bezier(.65,0,.35,1) forwards 0.3s;
+    opacity:0;
+  }
+  #ahaLabel{opacity:0; animation: pop 0.5s ease forwards 2.35s;}
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes travel{
+    0%{ offset-distance:0%; opacity:1; }
+    99%{ offset-distance:100%; opacity:1; }
+    100%{ offset-distance:100%; opacity:1; }
+  }
+  @keyframes pop{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+  /* Stats */
+  .stats{
+    border-top:1px solid var(--paper-line);
+    border-bottom:1px solid var(--paper-line);
+    padding:28px 0;
+  }
+  .stats-inner{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:700px){ .stats-inner{grid-template-columns:repeat(2,1fr);} }
+  .stat{text-align:center;}
+  .stat .num{font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:1.7rem; color:var(--evergreen-dark);}
+  .stat .label{font-size:0.82rem; color:var(--ink-soft); margin-top:4px;}
+
+  section{padding:88px 0;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-top:10px;}
+  .section-head p{color:var(--ink-soft); margin-top:14px; font-size:1.02rem;}
+
+  /* How it works */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media (max-width:800px){ .steps{grid-template-columns:1fr;} }
+  .step{
+    background:var(--white); border:1px solid var(--paper-line); border-radius:var(--radius);
+    padding:28px; position:relative; box-shadow:var(--shadow);
+  }
+  .step .index{
+    font-family:'IBM Plex Mono', monospace; color:var(--brass); font-weight:600; font-size:0.85rem;
+  }
+  .step h3{font-size:1.2rem; margin:12px 0 10px;}
+  .step p{color:var(--ink-soft); font-size:0.95rem; margin:0;}
+  .step-arrow{
+    display:none;
+  }
+  @media (min-width:801px){
+    .steps{position:relative;}
+  }
+
+  /* Subjects */
+  .subjects{
+    background:var(--evergreen-dark);
+    border-radius:20px;
+    padding:48px 40px;
+    color:var(--white);
+  }
+  .subjects .section-head h2, .subjects .section-head p{color:var(--white);}
+  .subjects .section-head p{opacity:0.85;}
+  .chip-grid{display:flex; flex-wrap:wrap; gap:12px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    padding:10px 16px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.22);
+  }
+
+  /* Tutors */
+  .tutors{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media (max-width:850px){ .tutors{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .tutors{grid-template-columns:1fr;} }
+  .tutor-card{
+    background:var(--white); border:1px solid var(--paper-line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .tutor-photo{
+    aspect-ratio:4/3.4; background:linear-gradient(135deg,#EFE7D2,#E4D6B8);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:2.4rem; color:var(--evergreen-dark);
+  }
+  .tutor-info{padding:18px 20px 22px;}
+  .tutor-info h3{font-size:1.05rem;}
+  .tutor-info .role{font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--evergreen-dark); margin:4px 0 10px;}
+  .tutor-info p.bio{font-size:0.88rem; color:var(--ink-soft); margin:0;}
+
+  /* Testimonials */
+  .testi-toggle{
+    display:inline-flex; background:var(--white); border:1px solid var(--paper-line);
+    border-radius:999px; padding:4px; margin-bottom:32px;
+  }
+  .testi-toggle button{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:0.85rem;
+    border:none; background:none; padding:9px 18px; border-radius:999px; cursor:pointer; color:var(--ink-soft);
+  }
+  .testi-toggle button.active{background:var(--evergreen); color:var(--white);}
+  #testiGrid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  @media (max-width:900px){ #testiGrid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:620px){ #testiGrid{grid-template-columns:1fr;} }
+  .testi-card{
+    background:var(--white); border:1px solid var(--paper-line); border-radius:var(--radius);
+    padding:24px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px;
+  }
+  .testi-score{
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--brass); font-weight:600;
+    display:flex; align-items:center; gap:6px;
+  }
+  .testi-quote{font-size:0.96rem; color:var(--ink); margin:0; flex-grow:1;}
+  .testi-who{display:flex; align-items:center; justify-content:space-between; font-size:0.82rem; color:var(--ink-soft);}
+  .testi-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em;
+    padding:3px 9px; border-radius:999px; border:1px solid var(--paper-line);
+  }
+
+  /* CTA / contact */
+  .cta-band{
+    background:var(--white); border:1px solid var(--paper-line); border-radius:20px;
+    padding:52px 40px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+    box-shadow:var(--shadow);
+  }
+  @media (max-width:800px){ .cta-band{grid-template-columns:1fr;} }
+  .cta-band h2{font-size:1.9rem; margin-bottom:14px;}
+  form{display:flex; flex-direction:column; gap:12px;}
+  form input, form select{
+    font-family:'Inter',sans-serif; font-size:0.95rem;
+    padding:12px 14px; border-radius:9px; border:1.4px solid var(--paper-line);
+    background:var(--paper);
+  }
+  form input:focus, form select:focus{outline:3px solid var(--brass); outline-offset:1px; border-color:var(--evergreen);}
+  form label{font-size:0.78rem; font-weight:600; color:var(--ink-soft); margin-bottom:-6px;}
+
+  footer{border-top:1px solid var(--paper-line); padding:36px 0; margin-top:20px;}
+  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  .footer-inner p{font-size:0.82rem; color:var(--ink-soft); margin:0;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="#2F6F5E" stroke-width="1.6"/><path d="M13 4 L13 13 L19 17" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Bright Path Math
+    </a>
+    <ul class="navlinks">
+      <li><a href="#how">Approach</a></li>
+      <li><a href="#subjects">Subjects</a></li>
+      <li><a href="#tutors">Tutors</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#book" class="btn btn-primary">Book a free intro</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero grid-paper">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">1-on-1 Math Tutoring · Grades 3–12 &amp; AP</p>
+        <h1>Every student has a curve<br>like this one — <em>steep, wobbly,<br>then it clicks.</em></h1>
+        <p class="lead">We start with a real diagnostic, build a plan around exactly where your child is stuck, and meet weekly until the wobble turns into confidence.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-primary">Book a free intro session</a>
+          <a href="#how" class="btn btn-ghost">See how it works</a>
+        </div>
+        <p class="hero-note">No contracts. Cancel anytime. First session is on us.</p>
+      </div>
+
+      <div class="graph-card" aria-hidden="false">
+        <svg viewBox="0 0 300 200" width="100%" role="img" aria-label="A line graph showing a student's understanding starting low, dipping, then rising sharply as it clicks">
+          <line x1="15" y1="180" x2="290" y2="180" stroke="#E4DCC6" stroke-width="1.5"/>
+          <line x1="20" y1="10" x2="20" y2="188" stroke="#E4DCC6" stroke-width="1.5"/>
+          <path id="curve" d="M20,180 C90,20 210,20 280,180" fill="none" stroke="#2F6F5E" stroke-width="3.5" stroke-linecap="round"/>
+          <circle id="dot" r="6" fill="#C99A3D"/>
+          <text id="ahaLabel" x="140" y="52" font-family="Fraunces, serif" font-size="15" fill="#1F2C34" text-anchor="middle" font-style="italic">"...oh, THAT'S why."</text>
+        </svg>
+        <div class="graph-caption">
+          <span>x — weeks of tutoring</span>
+          <span>y — confidence with the material</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap stats-inner">
+      <div class="stat"><div class="num">500+</div><div class="label">students tutored since 2019</div></div>
+      <div class="stat"><div class="num">1.4</div><div class="label">avg. letter grade improvement</div></div>
+      <div class="stat"><div class="num">92%</div><div class="label">continue past their first month</div></div>
+      <div class="stat"><div class="num">4.9/5</div><div class="label">average parent rating</div></div>
+    </div>
+    <p class="wrap" style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--ink-soft); margin-top:14px;">Sample figures — swap in your real numbers before launch.</p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The approach</p>
+        <h2>Three steps, in this order, every time.</h2>
+        <p>This isn't a loose set of options — it's the sequence we run for every student, because skipping the diagnostic is how tutoring turns into expensive homework help.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="index">01 — Week 0</div>
+          <h3>Diagnostic session</h3>
+          <p>A tutor spends 45 minutes finding exactly which concepts are solid and which ones the rest of the course is quietly resting on.</p>
+        </div>
+        <div class="step">
+          <div class="index">02 — Week 0</div>
+          <h3>A plan you can read</h3>
+          <p>You get a one-page plan in plain language: the target concepts, the timeline, and how we'll know it's working — no jargon.</p>
+        </div>
+        <div class="step">
+          <div class="index">03 — Ongoing</div>
+          <h3>Weekly sessions + reports</h3>
+          <p>Same tutor every week. After each session, a short note home covering what was worked on and what to expect next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section id="subjects">
+    <div class="wrap">
+      <div class="subjects">
+        <div class="section-head">
+          <p class="eyebrow" style="color:#CFE3DB;">What we cover</p>
+          <h2>From times tables to AP Calc BC.</h2>
+          <p>If it has a formula, we probably teach it. Pick one below or let a tutor place your child after the diagnostic.</p>
+        </div>
+        <div class="chip-grid">
+          <span class="chip">Elementary Math</span>
+          <span class="chip">Pre-Algebra</span>
+          <span class="chip">Algebra I &amp; II</span>
+          <span class="chip">Geometry</span>
+          <span class="chip">Trigonometry</span>
+          <span class="chip">Precalculus</span>
+          <span class="chip">AP Calculus AB/BC</span>
+          <span class="chip">AP Statistics</span>
+          <span class="chip">SAT / ACT Math</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORS -->
+  <section id="tutors">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Meet the tutors</p>
+        <h2>The same face every week.</h2>
+        <p>Consistency is most of the job. Every student keeps one tutor for the length of their plan.</p>
+      </div>
+      <div class="tutors">
+        <div class="tutor-card">
+          <div class="tutor-photo">M.A.</div>
+          <div class="tutor-info">
+            <h3>Maya Alvarez</h3>
+            <p class="role">Algebra → AP Calc · B.S. Applied Math</p>
+            <p class="bio">Six years tutoring, specializes in students who "used to be good at math" before one bad unit knocked their confidence.</p>
+          </div>
+        </div>
+        <div class="tutor-card">
+          <div class="tutor-photo">D.O.</div>
+          <div class="tutor-info">
+            <h3>David Osei</h3>
+            <p class="role">Geometry &amp; Trig · Former HS teacher</p>
+            <p class="bio">Twelve years in the classroom. Great with visual learners and kids who need proofs explained more than once.</p>
+          </div>
+        </div>
+        <div class="tutor-card">
+          <div class="tutor-photo">R.C.</div>
+          <div class="tutor-info">
+            <h3>Renata Cho</h3>
+            <p class="role">SAT/ACT &amp; Statistics · M.Ed.</p>
+            <p class="bio">Focuses on test-day strategy as much as content — timing, guessing logic, and where students bleed easy points.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Stories</p>
+        <h2>What students and parents actually say.</h2>
+        <p>Unedited, aside from trimming for length. Toggle between student and parent voices.</p>
+      </div>
+
+      <div class="testi-toggle" role="tablist" aria-label="Filter testimonials">
+        <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button data-filter="student" role="tab" aria-selected="false">Students</button>
+        <button data-filter="parent" role="tab" aria-selected="false">Parents</button>
+      </div>
+
+      <div id="testiGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA / BOOKING -->
+  <section id="book">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow">Get started</p>
+          <h2>Book a free 20-minute intro call.</h2>
+          <p style="color:var(--ink-soft); font-size:0.98rem;">No pressure, no pitch — just a chance to talk through where your child is stuck and whether we're a fit. Replace this form's action with your booking tool or form service before launch (see deployment notes).</p>
+        </div>
+        <form id="introForm" action="#" method="POST">
+          <label for="parentName">Parent / guardian name</label>
+          <input id="parentName" name="parentName" type="text" required placeholder="Jordan Lee">
+          <label for="studentGrade">Student grade level</label>
+          <select id="studentGrade" name="studentGrade" required>
+            <option value="">Select grade</option>
+            <option>3rd–5th</option>
+            <option>6th–8th</option>
+            <option>9th–10th</option>
+            <option>11th–12th (incl. AP)</option>
+          </select>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com">
+          <button type="submit" class="btn btn-primary" style="justify-content:center; margin-top:6px;">Request intro call</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© <span id="year"></span> Bright Path Math Tutoring. All rights reserved.</p>
+    <p>hello@brightpathmath.example · (555) 010-0198</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ============================================================
+     TESTIMONIALS DATA
+     Add a new student or parent testimonial by adding an object
+     to this array. Fields:
+       type   : "student" or "parent"
+       quote  : the testimonial text
+       name   : first name + last initial (protect privacy)
+       detail : grade / subject for students, or "Parent of ___" for parents
+       score  : number out of 5 (whole numbers, used for the ●/○ marks)
+     ============================================================ */
+  const testimonials = [
+    {
+      type: "parent",
+      quote: "My son went from dreading Tuesdays to reminding ME when his session was. His last algebra test was the first B+ all year.",
+      name: "Karen T.",
+      detail: "Parent of an 8th grader",
+      score: 5
+    },
+    {
+      type: "student",
+      quote: "I actually get why we do the steps now instead of just memorizing them. Geometry proofs stopped being scary around week 3.",
+      name: "Ben S.",
+      detail: "10th grade, Geometry",
+      score: 5
+    },
+    {
+      type: "parent",
+      quote: "The weekly notes home are what sold me. I always knew exactly what was covered and what to expect next, no guessing.",
+      name: "Priya M.",
+      detail: "Parent of a 6th grader",
+      score: 5
+    },
+    {
+      type: "student",
+      quote: "My tutor didn't just give me the answer, she made me find my mistake myself. Annoying at first, but it's why it stuck.",
+      name: "Aaliyah R.",
+      detail: "11th grade, AP Calculus",
+      score: 4
+    },
+    {
+      type: "parent",
+      quote: "We tried two other tutoring services first. This is the only one where the same tutor showed up every single week.",
+      name: "Daniel W.",
+      detail: "Parent of a 9th grader",
+      score: 5
+    },
+    {
+      type: "student",
+      quote: "I used to just guess on word problems. Now I actually read them first. Small thing, huge difference on tests.",
+      name: "Marcus J.",
+      detail: "7th grade, Pre-Algebra",
+      score: 5
+    }
+  ];
+
+  function scoreMarks(score){
+    return '●'.repeat(score) + '○'.repeat(5 - score);
+  }
+
+  function renderTestimonials(filter){
+    const grid = document.getElementById('testiGrid');
+    grid.innerHTML = '';
+    const items = filter === 'all' ? testimonials : testimonials.filter(t => t.type === filter);
+    items.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'testi-card';
+      card.innerHTML = `
+        <div class="testi-score" aria-label="${t.score} out of 5">${scoreMarks(t.score)} <span style="color:var(--ink-soft); font-weight:400;">${t.score}/5</span></div>
+        <p class="testi-quote">&ldquo;${t.quote}&rdquo;</p>
+        <div class="testi-who">
+          <span><strong style="color:var(--ink);">${t.name}</strong> — ${t.detail}</span>
+          <span class="testi-tag">${t.type}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  renderTestimonials('all');
+
+  document.querySelectorAll('.testi-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.testi-toggle button').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      renderTestimonials(btn.dataset.filter);
+    });
+  });
+
+  /* Simple intro form handler — replace with real submission logic (Formspree, mailto, backend endpoint, etc.) before launch */
+  document.getElementById('introForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Thanks! This form is a placeholder — connect it to Formspree, your email, or a booking tool. See the deployment notes for how.');
+  });
+</script>
+
+</body>
+</html>
